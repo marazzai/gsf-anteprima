@@ -1,0 +1,15 @@
+{
+  "_nota": "Prossimi appuntamenti. Data e ora in formato 2027-01-05T19:30. Gli eventi passati spariscono da soli.",
+  "eventi": [
+    {
+      "id": "cena-epifania-2027",
+      "titolo": "Cena dell'Epifania",
+      "tipo": "Cena sociale",
+      "inizio": "2027-01-05T19:30",
+      "luogo": "Ristorante Pizzeria Case Rosse",
+      "testo": "Ritrovo alle 19:30, a tavola alle 20:00. Menù a 35 € oppure menù sfizioso a 20 € (pizza, würstel o cotoletta con patate, dolce). Birra, vino, bibite e caffè compresi in entrambi. Durante la serata si fa il tesseramento 2027.",
+      "prenotazione": "Entro giovedì 31 dicembre nel canale WhatsApp «Prenotazioni» dei soci, con il menù scelto. Segnala allergie e intolleranze quando prenoti.",
+      "locandina": "img/eventi/2027-01-05-cena-epifania.webp"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Amministrazione · Gruppo Sommozzatori Feltre</title>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<a class="salta" href="#principale">Vai al contenuto</a>
+
+<header class="testa">
+  <div class="testa__nome">
+    <svg class="testa__logo" viewBox="0 0 536.95 395.63" aria-hidden="true"><use href="../img/gsf.svg#logo" width="536.95" height="395.63"/></svg>
+    <div>
+      <p class="testa__titolo">Amministrazione del sito</p>
+      <p class="testa__sotto">Gruppo Sommozzatori Feltre</p>
+    </div>
+  </div>
+  <div class="testa__stato" role="status" aria-live="polite" id="stato">Caricamento dei dati…</div>
+</header>
+
+<div class="schede" role="tablist" aria-label="Sezioni dell'amministrazione">
+  <button type="button" class="scheda-tasto" aria-controls="sez-avviso" aria-selected="true" data-vai="sez-avviso">Avviso</button>
+  <button type="button" class="scheda-tasto" aria-controls="sez-eventi" aria-selected="false" data-vai="sez-eventi">Appuntamenti <span class="conta" id="conta-eventi"></span></button>
+  <button type="button" class="scheda-tasto" aria-controls="sez-corsi" aria-selected="false" data-vai="sez-corsi">Corsi in partenza <span class="conta" id="conta-corsi"></span></button>
+  <button type="button" class="scheda-tasto" aria-controls="sez-club" aria-selected="false" data-vai="sez-club">Dati del club</button>
+  <button type="button" class="scheda-tasto scheda-tasto--salva" aria-controls="sez-salva" aria-selected="false" data-vai="sez-salva">Salva e pubblica <span class="conta conta--modifiche" id="conta-modifiche" hidden></span></button>
+</div>
+
+<main id="principale">
+
+  <section class="pannello" id="sez-avviso" aria-labelledby="t-avviso">
+    <h1 id="t-avviso">Avviso in cima al sito</h1>
+    <p class="spiega">Una riga sopra la testata di tutte le pagine. Usala per una cosa sola e urgente. Dopo la data «Visibile fino al» sparisce da sola. Testo vuoto: nessun avviso.</p>
+    <div class="campi">
+      <label class="campo campo--largo">Testo
+        <textarea id="avviso-testo" rows="2" maxlength="160" data-conta="160"></textarea>
+        <small class="aiuto">Al massimo 160 caratteri. Scrivi cosa, quando e cosa fare: «Cena dell'Epifania martedì 5 gennaio: prenota entro giovedì 31 dicembre.»</small>
+      </label>
+      <label class="campo">Collegamento (facoltativo)
+        <input id="avviso-link" type="text" placeholder="uscite.html#cena-epifania-2027">
+        <small class="aiuto">Pagina del sito, con il segno # per un appuntamento preciso. Scegli dall'elenco qui sotto o scrivi un indirizzo.</small>
+        <select id="avviso-link-scelta" aria-label="Scegli un collegamento"></select>
+      </label>
+      <label class="campo">Visibile fino al
+        <input id="avviso-fino" type="date">
+      </label>
+    </div>
+    <div class="anteprima">
+      <p class="anteprima__titolo">Anteprima</p>
+      <div class="anteprima-avviso" id="anteprima-avviso"></div>
+    </div>
+  </section>
+
+  <section class="pannello" id="sez-eventi" aria-labelledby="t-eventi" hidden>
+    <h1 id="t-eventi">Appuntamenti</h1>
+    <p class="spiega">Uscite, serate, cene, assemblee. Il primo appuntamento futuro compare nel biglietto della home; tutti quelli futuri nella pagina Uscite ed eventi. Quelli passati spariscono da soli e qui si possono cancellare.</p>
+    <div class="barra">
+      <button type="button" class="tasto tasto--primario" id="nuovo-evento">Nuovo appuntamento</button>
+      <label class="spunta"><input type="checkbox" id="mostra-passati"> Mostra anche quelli passati</label>
+    </div>
+    <div id="lista-eventi" class="lista"></div>
+  </section>
+
+  <section class="pannello" id="sez-corsi" aria-labelledby="t-corsi" hidden>
+    <h1 id="t-corsi">Corsi in partenza</h1>
+    <p class="spiega">I corsi con una data di inizio compaiono in «Prima volta». Senza corsi, la pagina spiega che le date arrivano e come farsi avvisare.</p>
+    <div class="barra">
+      <button type="button" class="tasto tasto--primario" id="nuovo-corso">Nuovo corso</button>
+    </div>
+    <div id="lista-corsi" class="lista"></div>
+  </section>
+
+  <section class="pannello" id="sez-club" aria-labelledby="t-club" hidden>
+    <h1 id="t-club">Dati del club</h1>
+    <p class="spiega">Indirizzi, contatti e numeri che il sito mostra in più pagine. Un campo vuoto compare sul sito come <mark class="dc">Da completare</mark>. Togli la spunta «Da confermare» quando il direttivo ha verificato il dato.</p>
+    <div id="campi-club" class="campi campi--club"></div>
+  </section>
+
+  <section class="pannello" id="sez-salva" aria-labelledby="t-salva" hidden>
+    <h1 id="t-salva">Salva e pubblica</h1>
+    <p class="spiega">Le modifiche restano in questo browser finché non le pubblichi: puoi chiudere la pagina e riprendere. Prima di pubblicare controlla l'elenco qui sotto.</p>
+    <div id="riepilogo" class="riepilogo"></div>
+    <div id="errori" class="errori" role="alert"></div>
+
+    <div class="modi">
+      <article class="modo">
+        <h2>Pacchetto da caricare sul server</h2>
+        <p>Scarica un file .zip con i dati e le locandine nuove. Aprilo e copia le cartelle <code>dati</code> e <code>img</code> nella cartella principale del sito sul server (per esempio con FileZilla), sovrascrivendo i file.</p>
+        <button type="button" class="tasto tasto--primario" id="scarica-zip">Scarica il pacchetto</button>
+      </article>
+      <article class="modo">
+        <h2>Pubblica dal repository GitHub</h2>
+        <p>Se il sito è pubblicato dal repository, le modifiche vanno online con un solo salvataggio. Serve un token personale di GitHub con permesso di scrittura sui contenuti del repository: resta solo in questa scheda del browser.</p>
+        <div class="campi">
+          <label class="campo">Repository
+            <input id="gh-repo" type="text" value="marazzai/gsf-sito" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="campo">Ramo
+            <input id="gh-ramo" type="text" value="main" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="campo campo--largo">Token
+            <input id="gh-token" type="password" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="campo campo--largo">Descrizione della modifica
+            <input id="gh-messaggio" type="text" placeholder="Per esempio: aggiunta la cena dell'Epifania">
+          </label>
+        </div>
+        <button type="button" class="tasto tasto--primario" id="pubblica-gh">Pubblica su GitHub</button>
+      </article>
+    </div>
+    <p class="annulla"><button type="button" class="tasto tasto--pericolo" id="annulla-tutto">Annulla tutte le modifiche non pubblicate</button></p>
+  </section>
+
+</main>
+
+<template id="modello-evento">
+  <details class="voce">
+    <summary><span class="voce__data"></span><span class="voce__titolo"></span><span class="voce__stato"></span></summary>
+    <div class="voce__corpo">
+      <div class="campi">
+        <label class="campo campo--largo">Titolo <span class="obbl">obbligatorio</span>
+          <input data-k="titolo" type="text" required maxlength="80">
+        </label>
+        <label class="campo">Tipo
+          <input data-k="tipo" type="text" list="tipi-evento" maxlength="40" placeholder="Uscita, Cena sociale…">
+        </label>
+        <label class="campo">Giorno <span class="obbl">obbligatorio</span>
+          <input data-k="giorno" type="date" required>
+        </label>
+        <label class="campo">Ora (facoltativa)
+          <input data-k="ora" type="time">
+        </label>
+        <label class="campo campo--largo">Luogo <span class="obbl">obbligatorio</span>
+          <input data-k="luogo" type="text" required maxlength="100" placeholder="Lago di Levico, spiaggia di Barco">
+        </label>
+        <label class="campo campo--largo">Descrizione
+          <textarea data-k="testo" rows="4" maxlength="700"></textarea>
+          <small class="aiuto">Ritrovo, programma, costi. Frasi brevi, solo fatti.</small>
+        </label>
+        <label class="campo campo--largo">Come prenotare
+          <textarea data-k="prenotazione" rows="2" maxlength="300"></textarea>
+        </label>
+        <div class="campo campo--largo">
+          <span class="etichetta-campo">Locandina (facoltativa)</span>
+          <div class="locandina">
+            <img class="locandina__img" alt="" hidden>
+            <div>
+              <input type="file" accept="image/*" class="locandina__file" aria-label="Scegli l'immagine della locandina">
+              <button type="button" class="tasto tasto--piccolo locandina__togli" hidden>Togli la locandina</button>
+              <small class="aiuto">JPG, PNG o WebP. Viene ridotta a 1200 pixel e convertita in WebP.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="voce__nota"></p>
+      <div class="voce__azioni">
+        <button type="button" class="tasto tasto--piccolo voce__duplica">Duplica</button>
+        <button type="button" class="tasto tasto--piccolo tasto--pericolo voce__elimina">Elimina</button>
+      </div>
+    </div>
+  </details>
+</template>
+
+<template id="modello-corso">
+  <details class="voce">
+    <summary><span class="voce__data"></span><span class="voce__titolo"></span><span class="voce__stato"></span></summary>
+    <div class="voce__corpo">
+      <div class="campi">
+        <label class="campo campo--largo">Corso <span class="obbl">obbligatorio</span>
+          <input data-k="corso" type="text" required list="nomi-corsi" maxlength="80">
+        </label>
+        <label class="campo">Primo giorno
+          <input data-k="inizio" type="date">
+          <small class="aiuto">Senza data il corso compare come «data da definire».</small>
+        </label>
+        <label class="campo">Dove
+          <input data-k="dove" type="text" maxlength="100" placeholder="Piscina di …">
+        </label>
+        <label class="campo campo--largo">Descrizione
+          <textarea data-k="testo" rows="3" maxlength="500" placeholder="Giorni e orari delle lezioni, durata."></textarea>
+        </label>
+        <label class="campo">Costo
+          <input data-k="costo" type="text" maxlength="60" placeholder="350 € (materiale compreso)">
+        </label>
+        <label class="campo">Posti
+          <input data-k="posti" type="text" maxlength="40" placeholder="8">
+        </label>
+      </div>
+      <div class="voce__azioni">
+        <button type="button" class="tasto tasto--piccolo tasto--pericolo voce__elimina">Elimina</button>
+      </div>
+    </div>
+  </details>
+</template>
+
+<datalist id="tipi-evento">
+  <option value="Uscita"><option value="Uscita al mare"><option value="Serata in sede"><option value="Cena sociale"><option value="Assemblea"><option value="Corso"><option value="Protezione civile"><option value="Festa">
+</datalist>
+<datalist id="nomi-corsi">
+  <option value="Experience Scuba"><option value="Scuba Diver"><option value="Open Water Diver"><option value="Junior Open Water Diver"><option value="Advanced Open Water Diver"><option value="Rescue Diver"><option value="Recreational Nitrox Diver"><option value="Dry Suit Diver"><option value="Master in Buoyancy and Trim"><option value="BLSD First Aid"><option value="Oxygen Provider"><option value="Divemaster">
+</datalist>
+
+<script src="admin.js"></script>
+</body>
+</html>
