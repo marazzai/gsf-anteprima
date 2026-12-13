@@ -328,7 +328,7 @@
     return resto === 1;
   }
   function montaClub() {
-    var box = $("#campi-club"), dubbi = stato.club.da_confermare || (stato.club.da_confermare = []);
+    var box = $("#campi-club");
     CLUB.forEach(function (d) {
       if (d.length === 1) { var g = document.createElement("h2"); g.className = "gruppo"; g.textContent = d[0]; box.appendChild(g); return; }
       var k = d[0], tipo = d[2] || "text", w = document.createElement("div"); w.className = "campo-club";
@@ -342,7 +342,7 @@
       inp.setAttribute("aria-describedby", aiuto.id);
       function controlla() {
         var v = inp.value.trim(), msg = "";
-        if (!v) msg = "Vuoto: sul sito compare «Da completare».";
+        if (!v) msg = "Vuoto: sul sito questa riga non compare.";
         else if (tipo === "email" && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v)) msg = "Non sembra un indirizzo email.";
         else if (tipo === "url" && !/^https:\/\//.test(v)) msg = "Deve cominciare con https://";
         else if (tipo === "number" && isNaN(Number(v.replace(",", ".")))) msg = "Scrivi solo il numero.";
@@ -356,15 +356,7 @@
         controlla(); aggiorna();
       });
       controlla();
-      var sp = document.createElement("label"); sp.className = "spunta";
-      var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = dubbi.indexOf(k) >= 0;
-      cb.addEventListener("change", function () {
-        var l = stato.club.da_confermare.filter(function (x) { return x !== k; });
-        if (cb.checked) l.push(k);
-        stato.club.da_confermare = l; aggiorna();
-      });
-      sp.appendChild(cb); sp.appendChild(document.createTextNode(" Da confermare"));
-      w.appendChild(sp); box.appendChild(w);
+      box.appendChild(w);
     });
   }
 

@@ -104,7 +104,6 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .anteprima-avviso b { font-family: var(--titolo); font-stretch: 125%; letter-spacing: .14em; text-transform: uppercase; color: var(--bombola-chiaro); font-size: 12px; margin-right: 10px; }
 .anteprima-avviso.spento { background: #fff; color: var(--grigio); box-shadow: inset 0 0 0 1px var(--linea); }
 
-mark.dc { background: var(--giallo); color: var(--inchiostro); font-family: var(--titolo); font-weight: 800; font-size: .8em; letter-spacing: .04em; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; }
 
 .riepilogo { background: #fff; border-radius: 12px; padding: 18px 22px; box-shadow: inset 0 0 0 1px var(--linea); margin-bottom: 16px; }
 .riepilogo ul { margin: 8px 0 0; padding-left: 20px; }

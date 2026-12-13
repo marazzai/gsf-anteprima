@@ -65,19 +65,18 @@
         <h3>Scrivici o passa in sede</h3>
         <p>Raccontaci da dove parti: mai fatto sub, già brevettato o interessato alla protezione civile.</p>
         <p><a href="mailto:info@gsfeltre.it?subject=Vorrei%20diventare%20socio">Scrivi a info@gsfeltre.it</a></p>
-        <dl><dt>Orari</dt><dd><span data-club="sede_orari" data-cosa="orari della sede"><mark class="dc">Da completare</mark></span></dd></dl>
+        <dl hidden data-mostra><dt>Orari</dt><dd><span data-club="sede_orari"></span></dd></dl>
       </li>
       <li class="passo entra" style="--i:1">
         <span class="passo__n">2</span>
         <h3>Compila la domanda</h3>
         <p>La domanda di ammissione all’associazione, con i tuoi dati. Per i minorenni la firma un genitore.</p>
-        <dl><dt>Modulo</dt><dd><mark class="dc">Da completare</mark></dd></dl>
       </li>
       <li class="passo entra" style="--i:2">
         <span class="passo__n">3</span>
         <h3>Versa la quota</h3>
         <p>Con un bonifico o in sede. Da quel momento sei socio fino al 31 dicembre.</p>
-        <dl><dt>Quota</dt><dd><span data-club="quota_importo" data-cosa="importo"><mark class="dc">Da completare</mark></span></dd><dt>Comprende</dt><dd><mark class="dc">Da completare</mark></dd><dt>Rinnovo</dt><dd>entro il <span data-club="quota_rinnovo">31 gennaio</span></dd></dl>
+        <dl><div hidden data-mostra><dt>Quota</dt><dd><span data-club="quota_importo"></span></dd></div><dt>Rinnovo</dt><dd>entro il <span data-club="quota_rinnovo">31 gennaio</span></dd></dl>
       </li>
     </ol>
   </div>
@@ -97,9 +96,9 @@
         <p class="piccolo">Segreteria: <span data-club="email_segreteria" data-mail>segreteria@gsfeltre.it</span></p>
         <p class="piccolo">Protezione civile: <span data-club="email_protezione_civile" data-mail>protezionecivile@gsfeltre.it</span></p>
       </div>
-      <div class="dato">
+      <div class="dato" hidden data-mostra>
         <h3>Telefono</h3>
-        <p><span data-club="telefono" data-tel data-cosa="telefono"><mark class="dc">Da completare</mark></span></p>
+        <p><span data-club="telefono" data-tel></span></p>
       </div>
       <div class="dato">
         <h3>Sede</h3>
@@ -111,7 +110,6 @@
         <h3>Bonifico</h3>
         <p class="iban" id="iban" data-club="iban">IT11 Z050 3461 1100 0000 0005 513</p>
         <p class="piccolo"><span data-club="banca">Banco BPM</span> · intestato a Gruppo Sommozzatori Feltre ODV</p>
-        <p class="piccolo">Causale: <mark class="dc">Da completare</mark></p>
         <button class="copia" type="button" data-copia="iban" hidden>Copia IBAN</button><span class="vela" role="status" id="iban-esito"></span>
       </div>
       <div class="dato">
@@ -125,7 +123,6 @@
         <p><a href="https://www.instagram.com/grupposommozzatorifeltre/" rel="noopener">Instagram</a></p>
       </div>
     </div>
-    <p class="nota-fonte">IBAN, indirizzo ed email vengono dal vecchio sito (le parti sottolineate in giallo), il codice fiscale dall’elenco 5 per mille 2020: da confermare tutti con il direttivo.</p>
   </div>
 </section>
 </main>
@@ -146,7 +143,7 @@
         <ul>
           <li><span data-club="email_info" data-mail>info@gsfeltre.it</span></li>
           <li><span data-club="email_didattica" data-mail>didattica@gsfeltre.it</span></li>
-          <li><span data-club="telefono" data-tel data-cosa="telefono"><mark class="dc">Da completare: telefono</mark></span></li>
+          <li hidden data-mostra><span data-club="telefono" data-tel></span></li>
         </ul>
       </div>
       <div>

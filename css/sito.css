@@ -104,25 +104,6 @@ ul, ol { padding-left: 1.2em; }
 .cifre { font-family: var(--titolo); font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
 .misura { max-width: 62ch; }
 
-/* ---------- Segnaposto per i dati mancanti ---------- */
-
-.dc {
-  background: var(--segnale);
-  color: #1b1500;
-  font-family: var(--titolo);
-  font-weight: 700;
-  font-stretch: 110%;
-  font-size: .78em;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  padding: .12em .45em;
-  border-radius: 4px;
-  white-space: normal;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-.dc-forse { box-shadow: inset 0 -2px 0 var(--segnale); }
-.anteprima .dc-forse::after { content: " ⁽?⁾"; color: #a88300; }
 
 /* ---------- Pulsanti ---------- */
 
@@ -373,7 +354,6 @@ ul, ol { padding-left: 1.2em; }
 .numero { padding: 24px 20px 0 0; }
 .numero + .numero { padding-left: 20px; border-left: 1px solid var(--linea); }
 .numero b { display: block; font-family: var(--titolo); font-weight: 860; font-stretch: 70%; font-size: clamp(48px, 5.6vw, 88px); line-height: .9; color: var(--notte); font-variant-numeric: tabular-nums; }
-.numero b.manca { color: rgba(29,31,61,.18); }
 .numero span { display: block; margin-top: 10px; font-size: 15px; color: var(--grigio); line-height: 1.4; }
 
 /* ---------- Appuntamenti ---------- */
@@ -524,8 +504,6 @@ ul, ol { padding-left: 1.2em; }
 .testo-lungo { max-width: 70ch; }
 .testo-lungo h2 { font-weight: 800; font-stretch: 80%; text-transform: uppercase; font-size: clamp(26px, 2.4vw, 34px); line-height: 1; margin: 48px 0 16px; color: var(--notte); }
 .testo-lungo h2:first-child { margin-top: 0; }
-.nota-fonte { max-width: 70ch; font-size: 14px; color: var(--grigio); border-left: 3px solid #C9A400; padding: 6px 0 6px 12px; margin-top: 24px; }
-.sezione--scura .nota-fonte, .sezione--fondo .nota-fonte, .scala-sezione .nota-fonte, .carta-sezione .nota-fonte { color: rgba(255,255,255,.75); }
 
 /* ---------- Piede ---------- */
 
@@ -538,7 +516,6 @@ ul, ol { padding-left: 1.2em; }
 .piede a:hover { text-decoration-color: #fff; }
 .piede ul a { display: inline-block; padding-block: 6px; }
 .piede__fondo { margin-top: 56px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 14px; color: rgba(255,255,255,.6); }
-.piede .dc { color: #1b1500; }
 
 /* ---------- Computer subacqueo (solo home) ---------- */
 
@@ -651,7 +628,7 @@ ul, ol { padding-left: 1.2em; }
 }
 
 @media print {
-  .testata, .avviso, .computer, .righello, .azioni, .salta, .nota-fonte { display: none !important; }
+  .testata, .avviso, .computer, .righello, .azioni, .salta { display: none !important; }
   body { background: #fff; color: #000; }
   .sezione, .apertura, .testa-pagina { padding-block: 24px !important; min-height: 0 !important; }
   .sezione--scura, .sezione--fondo, .sezione--media, .scala-sezione, .anniversario, .apertura, .testa-pagina--foto, .piede { background: #fff !important; color: #000 !important; }
@@ -683,3 +660,5 @@ html:has(.computer) { scroll-padding-bottom: 200px; }
   .appuntamento { grid-template-columns: minmax(0, 1fr); }
   .appuntamento .data { display: flex; gap: 10px; align-items: baseline; text-align: left; border-right: 0; padding: 0 0 10px; border-bottom: 1px solid var(--linea); }
 }
+.passo dl > div:not([hidden]) { display: contents; }
+[hidden] { display: none !important; }

@@ -1,5 +1,5 @@
 {
-  "_nota": "Dati del club. null = manca: il sito mostra DA COMPLETARE. Le chiavi in da_confermare vengono dal vecchio sito o da fonti pubbliche e vanno verificate.",
+  "_nota": "Dati del club. null = manca: sul sito quella riga non compare.",
   "nome": "Gruppo Sommozzatori Feltre ODV",
   "fondazione": "1997-06-12",
   "sede_indirizzo": "Via del Piave, davanti alla stazione ferroviaria",
@@ -22,6 +22,5 @@
   "soci_anno": 2026,
   "snsi_centro": "151",
   "facebook": "https://www.facebook.com/GSFeltre",
-  "instagram": "https://www.instagram.com/grupposommozzatorifeltre/",
-  "da_confermare": ["sede_indirizzo", "email_info", "email_didattica", "email_protezione_civile", "email_segreteria", "iban", "banca", "codice_fiscale"]
+  "instagram": "https://www.instagram.com/grupposommozzatorifeltre/"
 }

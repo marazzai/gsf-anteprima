@@ -25,7 +25,6 @@
     }
     return el;
   }
-  function daCompletare(cosa) { return h("mark", { class: "dc" }, "Da completare" + (cosa ? ": " + cosa : "")); }
 
   function leggi(nome) {
     return fetch("dati/" + nome + ".json", { cache: "no-cache" }).then(function (r) {
@@ -79,11 +78,12 @@
 
   /* ---------- Dati del club ---------- */
   leggi("club").then(function (c) {
-    var dubbi = c.da_confermare || [];
     document.querySelectorAll("[data-club]").forEach(function (el) {
       var k = el.getAttribute("data-club");
       var v = c[k];
-      if (v == null || v === "") { el.replaceChildren(daCompletare(el.getAttribute("data-cosa") || "")); return; }
+      var box = el.closest("[data-mostra]");
+      if (v == null || v === "") { (box || el.closest("li, dd, .dato") || el).hidden = true; return; }
+      if (box) box.hidden = false;
       var testo = String(v);
       if (el.hasAttribute("data-mail")) {
         el.replaceChildren(h("a", { href: "mailto:" + testo }, testo));
@@ -92,7 +92,6 @@
       } else {
         el.textContent = (el.getAttribute("data-prima") || "") + testo + (el.getAttribute("data-dopo") || "");
       }
-      if (dubbi.indexOf(k) >= 0) el.classList.add("dc-forse");
     });
   }).catch(function () {});
 
